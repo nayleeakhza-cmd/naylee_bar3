@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis SAS Ganjil Bahasa Arab Kelas 1 SD</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --secondary: #f59e0b;
+      --blue: #2563eb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #d1fae5 0%, #fef3c7 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px;
+    }
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card);
+      border-radius: 24px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+      padding: 24px;
+      border: 4px solid #a7f3d0;
+    }
+    .arab {
+      font-family: 'Amiri', serif;
+      font-size: 2.1rem;
+      line-height: 1.5;
+      direction: rtl;
+      display: inline-block;
+    }
+    .arab-big {
+      font-family: 'Amiri', serif;
+      font-size: 3.8rem;
+      background: #f0fdf4;
+      border: 3px dashed #34d399;
+      border-radius: 18px;
+      padding: 8px 32px;
+      margin: 12px 0;
+      display: inline-block;
+      color: #065f46;
+    }
+    h1, h2 { text-align: center; color: #065f46; margin-top: 0; }
+    .badge {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+    .input-group { margin: 16px 0; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1.1rem;
+      border-radius: 14px;
+      border: 2px solid #d1d5db;
+      font-family: inherit;
+    }
+    input:focus { outline: none; border-color: var(--primary); }
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 16px;
+      cursor: pointer;
+      width: 100%;
+      font-family: inherit;
+      box-shadow: 0 4px 0 var(--primary-dark);
+      transition: transform 0.1s;
+      margin-bottom: 10px;
+    }
+    .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--primary-dark); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-blue { background: var(--blue); box-shadow: 0 4px 0 #1d4ed8; }
+    .btn-secondary { background: var(--secondary); box-shadow: 0 4px 0 #d97706; }
+    .btn-outline { background: #f3f4f6; color: #374151; box-shadow: 0 4px 0 #d1d5db; }
+    .progress-wrap {
+      background: #e5e7eb;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 20px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #10b981, #34d399);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: #f9fafb;
+      border: 2px solid #e5e7eb;
+      padding: 12px 16px;
+      border-radius: 16px;
+      margin-bottom: 10px;
+      font-size: 1.15rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .option-btn:hover { border-color: #6ee7b7; background: #ecfdf5; }
+    .option-btn.selected {
+      background: #d1fae5;
+      border-color: #10b981;
+      font-weight: 600;
+      color: #065f46;
+    }
+    .check-box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 2px solid #9ca3af;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      background: white;
+      flex-shrink: 0;
+    }
+    .selected .check-box {
+      background: #10b981;
+      border-color: #10b981;
+      color: white;
+    }
+    .hijaiyah-pad {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+    .key-btn {
+      font-family: 'Amiri', serif;
+      font-size: 1.6rem;
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 2px solid #a7f3d0;
+      background: #ecfdf5;
+      cursor: pointer;
+    }
+    .key-btn:hover { background: #a7f3d0; }
+    .nav-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .hidden { display: none; }
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #10b981;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 16px auto;
+      font-size: 2.5rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(16,185,129,0.3);
+    }
+    .status-box {
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin: 14px 0;
+      font-weight: 600;
+      text-align: center;
+    }
+    .status-sending { background: #fef3c7; color: #92400e; }
+    .status-ok { background: #d1fae5; color: #065f46; border: 2px solid #34d399; }
+    .status-err { background: #fee2e2; color: #991b1b; border: 2px solid #f87171; }
+    .review-item {
+      border: 2px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .review-item.ok { border-color: #6ee7b7; background: #f0fdf4; }
+    .review-item.no { border-color: #fca5a5; background: #fef2f2; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HALAMAN AWAL -->
+    <div id="start-screen">
+      <div style="text-align:center;">
+        <span class="badge">SAS GANJIL 2026/2027 • KELAS 1 SD</span>
+        <h1>Kuis Interaktif Bahasa Arab</h1>
+        <p style="color:var(--muted);">35 Soal (20 Pilihan Ganda, 10 Pilihan Ganda Kompleks, 5 Isian Singkat)</p>
+      </div>
+      <div class="input-group">
+        <label for="student-name">Nama Lengkap Siswa:</label>
+        <input type="text" id="student-name" placeholder="Contoh: Ahmad Fauzan" required />
+      </div>
+      <div class="input-group">
+        <label for="student-absen">Nomor Absen & Kelas:</label>
+        <input type="text" id="student-absen" placeholder="Contoh: 05 / Kelas 1A" required />
+      </div>
+      <button class="btn" onclick="startQuiz()">Mulai Mengerjakan Kuis 🚀</button>
+    </div>
+
+    <!-- HALAMAN KUIS -->
+    <div id="quiz-screen" class="hidden">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <span class="badge" id="q-type-badge">Pilihan Ganda</span>
+        <span style="font-weight:700; color:#065f46;" id="q-counter">Soal 1 / 35</span>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+
+      <div id="question-box"></div>
+
+      <div class="nav-row">
+        <button class="btn btn-outline" id="prev-btn" onclick="prevQuestion()">⬅️ Sebelumnya</button>
+        <button class="btn" id="next-btn" onclick="nextQuestion()">Selanjutnya ➡️</button>
+      </div>
+    </div>
+
+    <!-- HALAMAN HASIL -->
+    <div id="result-screen" class="hidden">
+      <div style="text-align:center;">
+        <span class="badge">HASIL AKHIR KUIS</span>
+        <h2 id="res-student">Nama Siswa</h2>
+        <div class="score-circle">
+          <span id="res-score">0</span>
+          <span style="font-size:0.9rem; font-weight:400;">Nilai Akhir</span>
+        </div>
+        <p id="res-summary" style="font-weight:600;"></p>
+
+        <!-- Status Pengiriman Otomatis ke Email Guru -->
+        <div id="email-status" class="status-box status-sending">
+          ⏳ Sedang mengirim hasil nilai otomatis ke email guru (zaenahsuad37@guru.sma.belajar.id)...
+        </div>
+
+        <button class="btn btn-blue" onclick="sendViaMailto()">📧 Kirim Manual via Aplikasi Email (Cadangan)</button>
+        <button class="btn btn-secondary" onclick="copyResult()">📋 Salin Teks Hasil Nilai</button>
+        <button class="btn btn-outline" onclick="location.reload()">🔄 Ulangi Kuis</button>
+      </div>
+      <hr style="margin:24px 0; border:1px dashed #d1d5db;">
+      <h3>Rincian Jawaban & Pembahasan:</h3>
+      <div id="review-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const TEACHER_EMAIL = 'zaenahsuad37@guru.sma.belajar.id';
+
+    const questions = [
+      // I. PILIHAN GANDA (1-20)
+      { type: 'pg', q: 'Perhatikan gambar kartu huruf hijaiyah pertama berikut:', arab: 'ا', sub: 'Nama huruf hijaiyah pertama pada kartu di atas adalah ....', opts: ['Ba', 'Alif', 'Ta'], plainOpts: ['Ba', 'Alif', 'Ta'], ans: 1 },
+      { type: 'pg', q: 'Aku adalah huruf hijaiyah. Aku memiliki <b>tiga titik di atas</b>. Huruf apakah aku?', opts: ['<span class="arab">ث</span>', '<span class="arab">ت</span>', '<span class="arab">ب</span>'], plainOpts: ['ث (Tsa)', 'ت (Ta)', 'ب (Ba)'], ans: 0 },
+      { type: 'pg', q: 'Perhatikan urutan huruf hijaiyah berikut:', arab: 'ج  —  ...  —  خ', sub: 'Huruf hijaiyah yang berada di antara huruf Jim dan Kho adalah ....', opts: ['<span class="arab">ح</span>', '<span class="arab">د</span>', '<span class="arab">ذ</span>'], plainOpts: ['ح (Ha)', 'د (Dal)', 'ذ (Dzal)'], ans: 0 },
+      { type: 'pg', q: 'Perhatikan huruf hijaiyah Syin berikut:', arab: 'ش', sub: 'Jumlah titik yang berada di bagian atas huruf tersebut ada ....', opts: ['1', '2', '3'], plainOpts: ['1', '2', '3'], ans: 2 },
+      { type: 'pg', q: 'Perhatikan kartu huruf berikut: Kartu A (<span class="arab">ت</span>), Kartu B (<span class="arab">ب</span>), Kartu C (<span class="arab">ن</span>). Kartu yang memiliki <b>satu titik di bawah</b> adalah ....', opts: ['Kartu A', 'Kartu B', 'Kartu C'], plainOpts: ['Kartu A', 'Kartu B', 'Kartu C'], ans: 1 },
+      { type: 'pg', q: 'Setelah huruf Shod (<span class="arab">ص</span>), terdapat huruf hijaiyah bertitik satu di atas yang bentuknya mirip. Huruf tersebut adalah ....', opts: ['<span class="arab">ط</span>', '<span class="arab">ض</span>', '<span class="arab">ظ</span>'], plainOpts: ['ط (Tho)', 'ض (Dhod)', 'ظ (Zho)'], ans: 1 },
+      { type: 'pg', q: 'Perhatikan gambar huruf hijaiyah pertama pada Bab 2 berikut:', arab: 'ص', sub: 'Nama huruf hijaiyah pada gambar di atas adalah ....', opts: ['Sin', 'Syin', 'Shod'], plainOpts: ['Sin', 'Syin', 'Shod'], ans: 2 },
+      { type: 'pg', q: 'Aku adalah huruf hijaiyah yang memiliki <b>dua titik di atas</b>. Huruf apakah aku?', opts: ['<span class="arab">ق</span>', '<span class="arab">ك</span>', '<span class="arab">ن</span>'], plainOpts: ['ق (Qof)', 'ك (Kaf)', 'ن (Nun)'], ans: 0 },
+      { type: 'pg', q: 'Perhatikan huruf Wawu berikut:', arab: 'و', sub: 'Huruf hijaiyah yang berada tepat <b>sebelum</b> huruf Wawu adalah ....', opts: ['<span class="arab">م</span>', '<span class="arab">ن</span>', '<span class="arab">هـ</span>'], plainOpts: ['م (Mim)', 'ن (Nun)', 'هـ (Ha)'], ans: 2 },
+      { type: 'pg', q: 'Dalam urutan abjad huruf hijaiyah dari Alif sampai Ya, huruf yang berada di urutan <b>paling terakhir</b> adalah ....', opts: ['<span class="arab">ي</span>', '<span class="arab">هـ</span>', '<span class="arab">ل</span>'], plainOpts: ['ي (Ya)', 'هـ (Ha)', 'ل (Lam)'], ans: 0 },
+      { type: 'pg', q: 'Tanda baca pada huruf hijaiyah yang berbentuk <b>garis miring kecil di atas huruf</b> (<span class="arab">ــَـ</span>) disebut harakat ....', opts: ['Kasrah', 'Fathah', 'Dhommah'], plainOpts: ['Kasrah', 'Fathah', 'Dhommah'], ans: 1 },
+      { type: 'pg', q: 'Harakat <b>fathah</b> menghasilkan bunyi vokal ....', opts: ['a', 'i', 'u'], plainOpts: ['a', 'i', 'u'], ans: 0 },
+      { type: 'pg', q: 'Letak tanda baca <b>kasrah</b> (<span class="arab">ــِـ</span>) pada huruf hijaiyah berada di bagian ....', opts: ['atas huruf', 'samping huruf', 'bawah huruf'], plainOpts: ['atas huruf', 'samping huruf', 'bawah huruf'], ans: 2 },
+      { type: 'pg', q: 'Perhatikan huruf berharakat berikut:', arab: 'بُ', sub: 'Cara membaca huruf hijaiyah di atas adalah ....', opts: ['ba', 'bi', 'bu'], plainOpts: ['ba', 'bi', 'bu'], ans: 2 },
+      { type: 'pg', q: 'Perhatikan kata Arab berharakat fathah berikut:', arab: 'كَتَبَ', sub: 'Pelafalan yang tepat untuk kata di atas adalah ....', opts: ['ka - ta - ba', 'ki - ti - bi', 'ku - tu - bu'], plainOpts: ['ka - ta - ba', 'ki - ti - bi', 'ku - tu - bu'], ans: 0 },
+      { type: 'pg', q: 'Perhatikan huruf berharakat berikut:', arab: 'سُ', sub: 'Cara membaca huruf Sin berharakat dhommah di atas adalah ....', opts: ['sa', 'si', 'su'], plainOpts: ['sa', 'si', 'su'], ans: 2 },
+      { type: 'pg', q: 'Bahasa Arab dari <b>"jari-jari tangan"</b> adalah ....', opts: ['<span class="arab">الأَصَابِعُ</span>', '<span class="arab">الإِبْهَامُ</span>', '<span class="arab">السَّبَّابَةُ</span>'], plainOpts: ['الأَصَابِعُ (Al-Ashaabi\'u)', 'الإِبْهَامُ (Al-Ibhaamu)', 'السَّبَّابَةُ (As-Sabbaabatu)'], ans: 0 },
+      { type: 'pg', q: 'Perhatikan kosakata bahasa Arab berikut:', arab: 'وُسْطَى', sub: 'Arti kata <i>Wusthaa</i> dalam bahasa Indonesia adalah ....', opts: ['ibu jari', 'jari telunjuk', 'jari tengah'], plainOpts: ['ibu jari', 'jari telunjuk', 'jari tengah'], ans: 2 },
+      { type: 'pg', q: 'Perhatikan kosakata bahasa Arab berikut:', arab: 'خِنْصِرٌ', sub: 'Arti kata <i>Khinshirun</i> dalam bahasa Indonesia adalah ....', opts: ['jari manis', 'jari kelingking', 'ibu jari'], plainOpts: ['jari manis', 'jari kelingking', 'ibu jari'], ans: 1 },
+      { type: 'pg', q: 'Perhatikan kosakata bahasa Arab berikut:', arab: 'إِبْهَامٌ', sub: 'Arti kata <i>Ibhaamun</i> dalam bahasa Indonesia adalah ....', opts: ['ibu jari (jempol)', 'jari tengah', 'jari telunjuk'], plainOpts: ['ibu jari (jempol)', 'jari tengah', 'jari telunjuk'], ans: 0 },
+
+      // II. PILIHAN GANDA KOMPLEKS (21-30)
+      { type: 'pgk', q: 'Pilihlah <b>lebih dari satu</b> huruf yang termasuk kelompok <b>Bab 1 (Alif sampai Syin)</b>:', opts: ['<span class="arab">ب</span> (Ba)', '<span class="arab">ص</span> (Shod)', '<span class="arab">ج</span> (Jim)', '<span class="arab">ع</span> (\'Ain)'], plainOpts: ['ب (Ba)', 'ص (Shod)', 'ج (Jim)', 'ع (\'Ain)'], ans: [0, 2] },
+      { type: 'pgk', q: 'Pilihlah <b>lebih dari satu</b> huruf hijaiyah yang memiliki <b>titik tiga</b>:', opts: ['<span class="arab">ث</span> (Tsa)', '<span class="arab">ت</span> (Ta)', '<span class="arab">ش</span> (Syin)', '<span class="arab">س</span> (Sin)'], plainOpts: ['ث (Tsa)', 'ت (Ta)', 'ش (Syin)', 'س (Sin)'], ans: [0, 2] },
+      { type: 'pgk', q: 'Pilihlah <b>lebih dari satu</b> huruf yang termasuk kelompok <b>Bab 2 (Shod sampai Ya)</b>:', opts: ['<span class="arab">ط</span> (Tho)', '<span class="arab">د</span> (Dal)', '<span class="arab">ق</span> (Qof)', '<span class="arab">ز</span> (Zay)'], plainOpts: ['ط (Tho)', 'د (Dal)', 'ق (Qof)', 'ز (Zay)'], ans: [0, 2] },
+      { type: 'pgk', q: 'Pilihlah <b>lebih dari satu</b> pasangan huruf pada Bab 2 yang bentuknya mirip dan hanya dibedakan oleh titik:', opts: ['<span class="arab">ص</span> dan <span class="arab">ض</span>', '<span class="arab">ط</span> dan <span class="arab">ظ</span>', '<span class="arab">ك</span> dan <span class="arab">ل</span>', '<span class="arab">ع</span> dan <span class="arab">غ</span>'], plainOpts: ['ص dan ض', 'ط dan ظ', 'ك dan ل', 'ع dan غ'], ans: [0, 1, 3] },
+      { type: 'pgk', q: 'Pilihlah <b>lebih dari satu</b> pernyataan yang benar mengenai <b>harakat fathah</b>:', opts: ['Bentuknya garis miring kecil di atas huruf', 'Berbunyi vokal "a"', 'Terletak di bagian bawah huruf', 'Berbunyi vokal "u"'], plainOpts: ['Garis miring di atas huruf', 'Berbunyi vokal "a"', 'Di bawah huruf', 'Berbunyi vokal "u"'], ans: [0, 1] },
+      { type: 'pgk', q: 'Pilihlah <b>lebih dari satu</b> pasangan huruf berharakat dan cara membacanya yang tepat:', opts: ['<span class="arab">تَ</span> dibaca <i>ta</i>', '<span class="arab">رِ</span> dibaca <i>ru</i>', '<span class="arab">مُ</span> dibaca <i>mu</i>', '<span class="arab">دِ</span> dibaca <i>di</i>'], plainOpts: ['تَ = ta', 'رِ = ru', 'مُ = mu', 'دِ = di'], ans: [0, 2, 3] },
+      { type: 'pgk', q: 'Pilihlah <b>lebih dari satu</b> pernyataan yang benar mengenai <b>harakat dhommah</b>:', opts: ['Bentuknya mirip huruf wawu kecil di atas huruf (<span class="arab">ــُـ</span>)', 'Berbunyi vokal "u"', 'Terletak di bawah huruf', 'Berbunyi vokal "i"'], plainOpts: ['Wawu kecil di atas huruf', 'Berbunyi vokal "u"', 'Di bawah huruf', 'Berbunyi vokal "i"'], ans: [0, 1] },
+      { type: 'pgk', q: 'Pilihlah <b>lebih dari satu</b> yang termasuk nama <b>jari tangan manusia</b>:', opts: ['Ibu jari', 'Lutut', 'Jari telunjuk', 'Jari manis'], plainOpts: ['Ibu jari', 'Lutut', 'Jari telunjuk', 'Jari manis'], ans: [0, 2, 3] },
+      { type: 'pgk', q: 'Pilihlah <b>lebih dari satu</b> pasangan kosakata bahasa Arab nama jari dan artinya yang sesuai:', opts: ['<span class="arab">سَبَّابَةٌ</span> = Jari telunjuk', '<span class="arab">بِنْصِرٌ</span> = Ibu jari', '<span class="arab">خِنْصِرٌ</span> = Jari kelingking', '<span class="arab">وُسْطَى</span> = Jari manis'], plainOpts: ['سَبَّابَةٌ = Jari telunjuk', 'بِنْصِرٌ = Ibu jari', 'خِنْصِرٌ = Jari kelingking', 'وُسْطَى = Jari manis'], ans: [0, 2] },
+      { type: 'pgk', q: 'Aku adalah jari yang berada <b>di antara jari telunjuk dan jari manis</b>. Pilihlah <b>dua jawaban</b> yang benar (Indonesia dan Arab):', opts: ['Jari tengah', 'Jari kelingking', '<span class="arab">وُسْطَى</span> (Wusthaa)', '<span class="arab">إِبْهَامٌ</span> (Ibhaamun)'], plainOpts: ['Jari tengah', 'Jari kelingking', 'وُسْطَى (Wusthaa)', 'إِبْهَامٌ (Ibhaamun)'], ans: [0, 2] },
+
+      // III. ISIAN SINGKAT (31-35)
+      { type: 'isian', q: 'Perhatikan huruf hijaiyah berikut:', arab: 'ب', sub: 'Tuliskan huruf hijaiyah tepat <b>setelah</b> huruf Ba di atas:', ans: ['ت', 'ta'], keys: ['ا', 'ب', 'ت', 'ث', 'ج', 'ح'] },
+      { type: 'isian', q: 'Perhatikan huruf hijaiyah berikut:', arab: 'ي', sub: 'Tuliskan huruf hijaiyah tepat <b>sebelum</b> huruf Ya di atas:', ans: ['هـ', 'ه', 'لا', 'ha', 'lam alif'], keys: ['م', 'ن', 'و', 'هـ', 'لا', 'ي'] },
+      { type: 'isian', q: 'Tanda baca garis miring kecil yang terletak <b>di bawah</b> huruf hijaiyah (<span class="arab">ــِـ</span>) disebut harakat ....', ans: ['kasrah', 'kasroh'], keys: [] },
+      { type: 'isian', q: 'Perhatikan kata Arab berharakat fathah berikut:', arab: 'جَلَسَ', sub: 'Tuliskan cara membacanya dalam huruf latin:', ans: ['jalasa', 'ja la sa', 'ja-la-sa'], keys: [] },
+      { type: 'isian', q: 'Tuliskan kosakata bahasa Arab dari <b>"jari manis"</b>:', ans: ['بِنْصِرٌ', 'بنصر', 'binshirun', 'binsirun'], keys: ['بِ', 'نْ', 'صِ', 'رٌ', 'وُ', 'سْ', 'طَ', 'ى'] }
+    ];
+
+    let currentIdx = 0;
+    let userAnswers = new Array(questions.length).fill(null);
+    let studentName = '';
+    let studentAbsen = '';
+    let finalReportText = '';
+    let finalScoreGlobal = 0;
+
+    function startQuiz() {
+      studentName = document.getElementById('student-name').value.trim();
+      studentAbsen = document.getElementById('student-absen').value.trim();
+      if (!studentName || !studentAbsen) {
+        alert('Silakan isi Nama Lengkap dan Nomor Absen/Kelas terlebih dahulu ya!');
+        return;
+      }
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('quiz-screen').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIdx];
+      document.getElementById('q-counter').textContent = `Soal ${currentIdx + 1} / ${questions.length}`;
+      document.getElementById('progress-bar').style.width = `${((currentIdx + 1) / questions.length) * 100}%`;
+
+      const badge = document.getElementById('q-type-badge');
+      if (item.type === 'pg') badge.textContent = 'I. Pilihan Ganda (Pilih 1)';
+      else if (item.type === 'pgk') badge.textContent = 'II. Pilihan Ganda Kompleks (Pilih > 1)';
+      else badge.textContent = 'III. Isian Singkat';
+
+      let html = `<p style="font-size:1.2rem; line-height:1.5;"><b>${currentIdx + 1}.</b> ${item.q}</p>`;
+      if (item.arab) {
+        html += `<div style="text-align:center;"><div class="arab-big">${item.arab}</div></div>`;
+      }
+      if (item.sub) {
+        html += `<p style="font-size:1.15rem;">${item.sub}</p>`;
+      }
+
+      if (item.type === 'pg') {
+        const letters = ['A', 'B', 'C'];
+        item.opts.forEach((opt, i) => {
+          const sel = userAnswers[currentIdx] === i ? 'selected' : '';
+          html += `<button class="option-btn ${sel}" onclick="selectPG(${i})">
+            <span class="check-box">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>`;
+        });
+      } else if (item.type === 'pgk') {
+        const currentArr = Array.isArray(userAnswers[currentIdx]) ? userAnswers[currentIdx] : [];
+        item.opts.forEach((opt, i) => {
+          const isSel = currentArr.includes(i);
+          html += `<button class="option-btn ${isSel ? 'selected' : ''}" onclick="togglePGK(${i})">
+            <span class="check-box">${isSel ? '✓' : ''}</span>
+            <span>${opt}</span>
+          </button>`;
+        });
+      } else {
+        const val = userAnswers[currentIdx] || '';
+        html += `<input type="text" id="isian-input" value="${val}" placeholder="Ketik jawabanmu di sini..." oninput="saveIsian(this.value)" />`;
+        if (item.keys && item.keys.length > 0) {
+          html += `<div class="hijaiyah-pad">`;
+          item.keys.forEach(k => {
+            html += `<button type="button" class="key-btn" onclick="appendKey('${k}')">${k}</button>`;
+          });
+          html += `<button type="button" class="key-btn" style="font-family:inherit; font-size:1rem;" onclick="clearIsian()">Hapus</button>`;
+          html += `</div>`;
+        }
+      }
+
+      document.getElementById('question-box').innerHTML = html;
+      document.getElementById('prev-btn').style.visibility = currentIdx === 0 ? 'hidden' : 'visible';
+      document.getElementById('next-btn').textContent = currentIdx === questions.length - 1 ? 'Selesai & Kirim Nilai ✅' : 'Selanjutnya ➡️';
+    }
+
+    function selectPG(i) {
+      userAnswers[currentIdx] = i;
+      renderQuestion();
+    }
+
+    function togglePGK(i) {
+      let arr = Array.isArray(userAnswers[currentIdx]) ? [...userAnswers[currentIdx]] : [];
+      if (arr.includes(i)) arr = arr.filter(x => x !== i);
+      else arr.push(i);
+      userAnswers[currentIdx] = arr.sort();
+      renderQuestion();
+    }
+
+    function saveIsian(val) {
+      userAnswers[currentIdx] = val;
+    }
+
+    function appendKey(char) {
+      const inp = document.getElementById('isian-input');
+      inp.value += char;
+      userAnswers[currentIdx] = inp.value;
+    }
+
+    function clearIsian() {
+      const inp = document.getElementById('isian-input');
+      inp.value = '';
+      userAnswers[currentIdx] = '';
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    async function finishQuiz() {
+      let correctCount = 0;
+      let reviewHtml = '';
+      let detailLines = [];
+
+      questions.forEach((item, idx) => {
+        const uAns = userAnswers[idx];
+        let isCorrect = false;
+        let userText = '-';
+        let plainUserText = 'Kosong';
+        let keyText = '';
+
+        if (item.type === 'pg') {
+          isCorrect = uAns === item.ans;
+          userText = uAns !== null ? item.opts[uAns] : '<i>Tidak dijawab</i>';
+          plainUserText = uAns !== null ? item.plainOpts[uAns] : 'Tidak dijawab';
+          keyText = item.opts[item.ans];
+        } else if (item.type === 'pgk') {
+          const arr = Array.isArray(uAns) ? uAns : [];
+          isCorrect = JSON.stringify(arr) === JSON.stringify(item.ans);
+          userText = arr.length ? arr.map(i => item.opts[i]).join(', ') : '<i>Tidak dijawab</i>';
+          plainUserText = arr.length ? arr.map(i => item.plainOpts[i]).join(', ') : 'Tidak dijawab';
+          keyText = item.ans.map(i => item.opts[i]).join(', ');
+        } else {
+          const cleanUser = (uAns || '').trim().toLowerCase();
+          isCorrect = item.ans.some(a => a.toLowerCase() === cleanUser);
+          userText = uAns ? uAns : '<i>Tidak dijawab</i>';
+          plainUserText = uAns ? uAns : 'Tidak dijawab';
+          keyText = item.ans[0];
+        }
+
+        if (isCorrect) correctCount++;
+        detailLines.push(`No.${idx + 1}: ${isCorrect ? 'BENAR' : 'SALAH'} (Jawab: ${plainUserText})`);
+
+        reviewHtml += `<div class="review-item ${isCorrect ? 'ok' : 'no'}">
+          <div><b>Soal ${idx + 1}:</b> ${isCorrect ? '✅ Benar' : '❌ Kurang Tepat'}</div>
+          <div>Jawabanmu: ${userText}</div>
+          ${!isCorrect ? `<div>Kunci Jawaban: <b>${keyText}</b></div>` : ''}
+        </div>`;
+      });
+
+      finalScoreGlobal = Math.round((correctCount / questions.length) * 100);
+      document.getElementById('quiz-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      document.getElementById('res-student').textContent = `${studentName} (${studentAbsen})`;
+      document.getElementById('res-score').textContent = finalScoreGlobal;
+      document.getElementById('res-summary').textContent = `Benar ${correctCount} dari ${questions.length} soal`;
+      document.getElementById('review-list').innerHTML = reviewHtml;
+
+      finalReportText =
+        `HASIL KUIS SAS GANJIL BAHASA ARAB KELAS 1 SD\n` +
+        `============================================\n` +
+        `Nama Siswa      : ${studentName}\n` +
+        `No. Absen/Kelas : ${studentAbsen}\n` +
+        `Skor Akhir      : ${finalScoreGlobal} (Benar ${correctCount} dari ${questions.length} soal)\n` +
+        `============================================\n` +
+        `Rincian Jawaban:\n` + detailLines.join('\n');
+
+      // Kirim otomatis ke email guru via FormSubmit AJAX
+      const statusBox = document.getElementById('email-status');
+      try {
+        const res = await fetch(`https://formsubmit.co/ajax/${TEACHER_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({
+            _subject: `Nilai SAS Bahasa Arab Kelas 1 - ${studentName} (${studentAbsen})`,
+            _template: 'table',
+            Nama_Siswa: studentName,
+            Absen_Kelas: studentAbsen,
+            Nilai_Akhir: `${finalScoreGlobal} (Benar ${correctCount}/${questions.length})`,
+            Rincian_Jawaban: detailLines.join(' | ')
+          })
+        });
+
+        if (res.ok) {
+          statusBox.className = 'status-box status-ok';
+          statusBox.innerHTML = `✅ Hasil nilai berhasil terkirim otomatis ke email guru:<br><b>${TEACHER_EMAIL}</b>`;
+        } else {
+          throw new Error('Gagal mengirim');
+        }
+      } catch (err) {
+        statusBox.className = 'status-box status-err';
+        statusBox.innerHTML = `⚠️ Pengiriman otomatis tertunda (koneksi/aktivasi email).<br>Silakan klik tombol biru <b>"Kirim Manual via Aplikasi Email"</b> di bawah ini.`;
+      }
+    }
+
+    function sendViaMailto() {
+      const subject = encodeURIComponent(`Nilai SAS Bahasa Arab Kelas 1 - ${studentName} (${studentAbsen})`);
+      const body = encodeURIComponent(finalReportText);
+      window.location.href = `mailto:${TEACHER_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function copyResult() {
+      navigator.clipboard.writeText(finalReportText).then(() => {
+        alert('Hasil nilai berhasil disalin! Silakan tempel (Paste) di WhatsApp atau Email guru.');
+      });
+    }
+  </script>
+</body>
+</html>
